@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create A4 Chinese handwriting worksheets from a word list or paragraph, then print or save them as PDF.">
+    <title>Chinese Writing</title>
+    <link rel="icon" href="Chinese_Writing/assets/favicon.svg" type="image/svg+xml">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Keep after Bootstrap: it resets Bootstrap's A3 print size to A4 -->
+    <link rel="stylesheet" href="Chinese_Writing/styles.css">
+    <script defer src="Chinese_Writing/core.js"></script>
+    <script defer src="Chinese_Writing/app.js"></script>
+</head>
+<body>
+        <!-- Navbar -->
+        <div class="container-fluid p-0">
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <a class="navbar-brand" href="index.html">Wang's Home</a>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="Quiz.html">Quiz</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Color.html">Color</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Highlighting.html">Highlighting</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Typing_speed.html">Typing Speed</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Flashcard.html">Flash Cards</a>
+                        </li>
+                        <li class="nav-item active">
+                            <a class="nav-link" href="Chinese_Writing.html">Chinese Writing</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        <!-- End Navbar -->
+
+  <main>
+    <div class="intro">
+      <h1>Chinese Writing</h1>
+      <p>Turn a word list or paragraph into an A4 田字格 tracing worksheet.</p>
+      <button class="site-button" id="help-button">How to use</button>
+    </div>
+
+    <div class="studio">
+      <aside class="settings" aria-label="Worksheet settings">
+        <section class="control-section content-section">
+          <div class="section-heading"><h2>Your Words</h2><div class="button-pair"><button id="sample-button" class="site-button compact">Try a sample</button><button id="clear-button" class="site-button compact">Start fresh</button></div></div>
+          <div class="segmented" role="group" aria-label="Content format"><button id="wordlist-tab" aria-pressed="true" data-source="wordlist">Word list</button><button id="paragraph-tab" aria-pressed="false" data-source="paragraph">Paragraph</button></div>
+          <label for="source-text" class="sr-only">Chinese text or word list</label>
+          <div class="textarea-wrap"><textarea id="source-text" spellcheck="false" maxlength="20000" aria-describedby="source-hint" lang="zh" placeholder="你好 nǐ hǎo hello&#10;中国 Zhōng guó China&#10;学习 xué xí to study"></textarea><span id="character-count" class="textarea-count"></span></div>
+          <p class="field-hint" id="source-hint">One word per line. We’ll leave out pinyin and English.</p>
+          <label class="upload-zone" id="upload-zone" for="file-input"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg><span><strong>Import a file</strong><small>or drop it here · .txt, .docx</small></span></label>
+          <input id="file-input" class="sr-only" type="file" accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <p id="import-status" class="field-hint" role="status"></p>
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading"><h2>Practice Mode</h2></div>
+          <div class="mode-options" role="group" aria-label="Practice mode">
+            <button class="mode-card" id="tracing-mode" aria-pressed="false" data-mode="tracing"><span class="mini-grid" aria-hidden="true"><i>永</i><i>永</i><i>永</i></span><strong>Only tracing</strong><small>A continuous flow of words</small></button>
+            <button class="mode-card" id="practice-mode" aria-pressed="true" data-mode="practice"><span class="mini-grid" aria-hidden="true"><i>永</i><i></i><i></i></span><strong>Trace + practice</strong><small>A little room to try it yourself</small></button>
+          </div>
+          <div id="practice-settings"><div class="number-row"><label for="trace-count">Tracing repeats <small>of each word</small></label><div class="stepper"><button data-step="-1" data-for="trace-count" aria-label="Fewer tracing repeats">−</button><input id="trace-count" type="number" min="1" max="10" value="2"><button data-step="1" data-for="trace-count" aria-label="More tracing repeats">+</button></div></div>
+          <div class="number-row"><label for="blank-count">Blank boxes <small>after each word</small></label><div class="stepper"><button data-step="-1" data-for="blank-count" aria-label="Fewer blank boxes">−</button><input id="blank-count" type="number" min="0" max="30" value="7"><button data-step="1" data-for="blank-count" aria-label="More blank boxes">+</button></div></div>
+          <label class="check-row"><input id="new-row" type="checkbox" checked><span>Start each word on a new row</span></label></div>
+          <div id="tracing-settings" hidden><label class="check-row"><input id="keep-line-breaks" type="checkbox" aria-describedby="line-break-hint"><span>Keep manual line breaks</span></label><p class="field-hint" id="line-break-hint">Turn on, then press Enter in your text to start a new grid row. Works with word lists and paragraphs. An empty line leaves a blank row.</p></div>
+        </section>
+
+        <section class="control-section appearance-section">
+          <div class="section-heading"><h2>Appearance</h2></div>
+          <div class="font-label-row"><label for="font-select" class="field-label">Character font</label><label for="font-upload" id="choose-font" class="site-button compact" tabindex="0" role="button">Upload font</label></div><select id="font-select"><option value="chillkai">寒蝉正楷 · Chill Kai</option><option value="serif">宋体 · System Song</option><option value="sans">黑体 · System Sans</option><option value="custom" id="custom-font-option" hidden>Your uploaded font</option></select><input id="font-upload" class="sr-only" type="file" accept=".ttf,.otf,.woff,.woff2"><p id="font-status" class="field-hint" role="status">Loading the supplied calligraphy font…</p>
+          <div class="color-heading"><span class="field-label">Tracing color</span><span id="color-value">#C65B50</span></div>
+          <div class="swatches" role="group" aria-label="Tracing color"><button class="swatch selected" data-color="#c65b50" style="--swatch:#c65b50" aria-label="Vermilion red" aria-pressed="true"></button><button class="swatch" data-color="#868f8a" style="--swatch:#868f8a" aria-label="Soft graphite" aria-pressed="false"></button><button class="swatch" data-color="#477b70" style="--swatch:#477b70" aria-label="Jade green" aria-pressed="false"></button><button class="swatch" data-color="#597d9c" style="--swatch:#597d9c" aria-label="Ink blue" aria-pressed="false"></button><button class="swatch" data-color="#333333" style="--swatch:#333333" aria-label="Black" aria-pressed="false"></button><label class="custom-color" title="Choose a custom tracing color"><span aria-hidden="true">+</span><input id="custom-color" type="color" value="#c65b50" aria-label="Custom tracing color"></label></div>
+          <div class="range-heading"><label for="opacity">Ink opacity</label><output id="opacity-value" for="opacity">65%</output></div><input id="opacity" type="range" min="15" max="100" value="65">
+          <label for="worksheet-title" class="field-label title-label">Worksheet title <span>optional</span></label><input id="worksheet-title" class="title-input" maxlength="60" placeholder="A little practice, every day" value="HSK">
+        </section>
+      </aside>
+
+      <section class="preview-panel" aria-label="Worksheet preview">
+        <div class="preview-toolbar"><h2>Your Worksheet (A4)</h2><button id="print-button" class="site-button primary-btn"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7zM17 11h.01"/></svg> Print / Save PDF</button></div>
+        <div class="preview-subbar"><span id="worksheet-stats"></span><button id="reset-edits" class="site-button compact" disabled>Reset cell edits</button></div>
+        <div class="paper-workspace" id="paper-workspace"><div class="paper" id="preview-paper"><div class="paper-header"><span class="paper-title">My daily practice</span><span class="paper-name">NAME ____________ &nbsp; DATE ____________</span></div><div class="writing-grid" id="writing-grid" role="group" aria-label="Editable handwriting grid"></div><div class="paper-footer"><span>田字 · TIANZI</span><span class="paper-page">01 / 01</span></div></div></div>
+        <div class="preview-bottom"><p>Click any box to edit it. Your files stay in your browser.</p><div class="pagination-controls"><button id="previous-page" aria-label="Previous worksheet page" disabled>←</button><span id="page-indicator" aria-live="polite">Page 1 of 1</span><button id="next-page" aria-label="Next worksheet page" disabled>→</button></div></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="writing-toast" role="status" aria-live="polite"></div>
+  <div id="error-banner" class="error-banner" role="alert" hidden></div>
+  <dialog id="help-dialog">
+    <button id="close-help" class="dialog-close" aria-label="Close help">×</button>
+    <h2>How to use</h2>
+    <ol><li><strong>Add your words.</strong> Paste Chinese text or import a TXT / DOCX file. Word lists use one entry per line; pinyin and English are removed.</li><li><strong>Find your rhythm.</strong> Trace continuously, or repeat each word and leave blank boxes for practice. In Only tracing, turn on Keep manual line breaks and press Enter in your text to begin a new grid row. An empty line leaves a blank row. This works with word lists, paragraphs, and imported files. In paragraph mode, practice applies to each character.</li><li><strong>Make it yours.</strong> Change the font, color, or opacity. Click a box to replace its character; use Tab to move to the next box. Delete leaves it blank.</li><li><strong>Put pen to paper.</strong> Choose Print / Save PDF. Use A4, portrait, 100% scale, no margins, and turn off browser headers and footers.</li></ol>
+    <p class="help-footnote">The 11 × 15 square grid follows your supplied template, adapted from Letter to A4. Content and cell edits save on this browser. Your cell edits stay in the same boxes when text or layout changes. Use Reset cell edits to return to the generated content, or Start fresh to clear the worksheet. Uploaded fonts need to be selected again after a reload.</p>
+    <button id="help-done" class="site-button primary-btn">Got it</button>
+  </dialog>
+  <div id="print-root" aria-hidden="true"></div>
+</body>
+</html>

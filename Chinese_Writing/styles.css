@@ -1,0 +1,209 @@
+/* Chinese Writing page. Loaded after Bootstrap; colours match Flashcard.html and Typing_speed.html. */
+@font-face {
+  font-family: ChillKai;
+  src: url('./assets/chill-kai.woff') format('woff');
+  font-display: swap;
+}
+
+:root {
+  --ink: #1e293b;
+  --text: #334155;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --line: #e2e8f0;
+  --soft: #f1f5f9;
+  --bg: #f5f7fb;
+  --accent: #3b82f6;
+  --trace-color: #c65b50;
+  --trace-opacity: .65;
+  --character-font: ChillKai, 'KaiTi', 'STKaiti', serif;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.navbar-brand { margin-right: 50px; }
+
+main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+}
+
+main svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+main label { margin-bottom: 0; }
+
+/* ---------- Heading ---------- */
+.intro { text-align: center; margin-bottom: 24px; }
+.intro h1 { color: var(--ink); font-weight: bold; margin-bottom: 8px; }
+.intro p { margin-bottom: 12px; }
+
+/* ---------- Buttons ---------- */
+.site-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  font-size: 16px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  background: #fff;
+  color: var(--text);
+  transition: all .2s ease-in-out;
+}
+.site-button:hover { background: var(--soft); color: #0f172a; border-color: #94a3b8; }
+.site-button.primary-btn { background: var(--ink); color: #fff; border-color: var(--ink); }
+.site-button.primary-btn:hover { background: #334155; border-color: #334155; }
+.site-button.compact { padding: 4px 12px; font-size: 14px; }
+.site-button:disabled, .pagination-controls button:disabled { opacity: .45; cursor: default; }
+
+main button:focus-visible, main input:focus-visible, main select:focus-visible, main textarea:focus-visible,
+#choose-font:focus-visible, dialog button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#file-input:focus-visible + #import-status { outline: 2px solid var(--accent); }
+
+/* ---------- Layout ---------- */
+.studio { display: grid; grid-template-columns: 370px minmax(0, 1fr); align-items: start; gap: 24px; }
+.settings { display: grid; gap: 16px; }
+.control-section, .preview-panel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, .05);
+}
+.preview-panel { min-width: 0; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+main h2 { font-size: 20px; font-weight: bold; color: var(--ink); margin: 0; }
+.button-pair { display: flex; gap: 8px; }
+
+/* ---------- Words ---------- */
+.segmented { display: flex; gap: 4px; background: var(--soft); border-radius: 8px; padding: 4px; margin-bottom: 12px; }
+.segmented button { flex: 1; border: 0; background: none; color: var(--muted); font-size: 15px; font-weight: 600; padding: 6px; border-radius: 6px; }
+.segmented button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.textarea-wrap { position: relative; }
+textarea {
+  display: block; width: 100%; height: 170px; resize: vertical;
+  border: 2px solid var(--border); border-radius: 8px; background: #fff; color: var(--ink);
+  padding: 10px 12px 30px; font-size: 16px; line-height: 1.7;
+}
+textarea:focus, .title-input:focus, main select:focus { border-color: var(--ink); outline: none; }
+textarea::placeholder { color: #94a3b8; }
+.textarea-count { position: absolute; right: 12px; bottom: 8px; font-size: 13px; color: var(--muted); background: #fff; padding-left: 6px; pointer-events: none; }
+.field-hint { font-size: 14px; color: var(--muted); line-height: 1.5; margin: 8px 0 0; }
+.field-hint:empty { display: none; }
+.upload-zone {
+  display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px;
+  border: 1px dashed #94a3b8; border-radius: 8px; background: #f8fafc; cursor: pointer; transition: background .2s;
+}
+.upload-zone:hover, .upload-zone.dragging { background: #dbeafe; border-color: var(--accent); }
+.upload-zone strong, .upload-zone small { display: block; }
+.upload-zone strong { font-size: 15px; color: var(--ink); }
+.upload-zone small { font-size: 14px; color: var(--muted); }
+
+/* ---------- Practice mode ---------- */
+.mode-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mode-card { text-align: left; border: 2px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); padding: 12px; }
+.mode-card:hover { border-color: #94a3b8; }
+.mode-card[aria-pressed=true] { border-color: var(--ink); background: var(--soft); }
+.mode-card strong { display: block; font-size: 15px; color: var(--ink); margin: 10px 0 2px; }
+.mode-card small { display: block; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.mini-grid { display: flex; }
+.mini-grid i { font: 17px/25px ChillKai, 'KaiTi', serif; width: 27px; height: 27px; border: 1px solid var(--border); background: #fff; color: #c65b50; text-align: center; }
+.mini-grid i + i { border-left: 0; }
+.number-row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 15px; }
+.number-row small { display: block; font-size: 13px; color: var(--muted); }
+.stepper { display: flex; align-items: center; height: 36px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.stepper button { width: 34px; height: 100%; border: 0; background: #fff; color: var(--text); font-size: 18px; padding: 0; }
+.stepper button:hover { background: var(--soft); }
+.stepper button:focus-visible, .stepper input:focus-visible { outline-offset: -2px; }
+.stepper input { width: 38px; height: 100%; border: 0; padding: 0; text-align: center; font-size: 15px; color: var(--ink); appearance: textfield; -moz-appearance: textfield; }
+.stepper input::-webkit-inner-spin-button { appearance: none; }
+.check-row { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-top: 16px; cursor: pointer; }
+.check-row input { accent-color: var(--ink); width: 16px; height: 16px; }
+
+/* ---------- Appearance ---------- */
+.field-label, .range-heading { font-size: 15px; font-weight: 600; color: var(--ink); }
+.field-label > span { font-weight: 400; color: var(--muted); }
+.font-label-row, .color-heading, .range-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.color-heading, .range-heading, .title-label { margin-top: 18px; }
+main .title-label { display: block; margin-bottom: 8px; }
+#color-value, .range-heading output { font-size: 14px; font-weight: 400; color: var(--muted); padding: 0; }
+main select, .title-input { width: 100%; padding: 8px 10px; font-size: 15px; color: var(--ink); background: #fff; border: 2px solid var(--border); border-radius: 8px; }
+.swatches { display: flex; align-items: center; gap: 14px; }
+.swatch { width: 30px; height: 30px; border-radius: 50%; background: var(--swatch); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); padding: 0; }
+.swatch.selected { box-shadow: 0 0 0 2px var(--swatch); }
+.custom-color { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border: 1px dashed #94a3b8; border-radius: 50%; font-size: 18px; color: var(--muted); cursor: pointer; }
+.custom-color input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.custom-color:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+main input[type=range] { display: block; width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+/* ---------- Worksheet preview ---------- */
+.preview-toolbar, .preview-subbar, .preview-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.preview-subbar { font-size: 14px; color: var(--muted); margin: 10px 0; }
+.paper-workspace { background: var(--line); border-radius: 8px; padding: 28px 36px; overflow: auto; }
+.preview-bottom { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.preview-bottom p { margin: 0; }
+.pagination-controls { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.pagination-controls button { width: 34px; height: 34px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); }
+.pagination-controls button:not(:disabled):hover { background: var(--soft); }
+
+/* The sheet itself: geometry is in proportion to A4 and is shared with print. */
+.paper { position: relative; width: 100%; aspect-ratio: 210/297; background: #fff; box-shadow: 0 4px 15px rgba(0, 0, 0, .12); container-type: inline-size; line-height: normal; }
+.paper-header { position: absolute; top: 3.8%; left: 5.47619%; right: 5.47619%; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #64748b; font-size: 1.1cqw; letter-spacing: .07em; }
+.paper-title { font-size: 1.5cqw; color: #334155; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 52%; }
+.paper-name { white-space: nowrap; font-size: .82cqw; letter-spacing: .03em; }
+.writing-grid { position: absolute; left: 5.47619%; top: 7.070707%; width: 89.047619%; height: 85.858586%; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); grid-template-rows: repeat(15, minmax(0, 1fr)); isolation: isolate; }
+.grid-lines.grid-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
+.grid-lines .outer { stroke: #94a3b8; stroke-width: .22; }
+.grid-lines .guides { stroke: #cbd5e1; stroke-width: .17; stroke-dasharray: .45 .7; }
+.cell { font-family: var(--character-font); font-size: 6cqw; font-weight: 400; line-height: 1; text-align: center; color: var(--trace-color); opacity: var(--trace-opacity); caret-color: var(--ink); border: 0; border-radius: 0; background: transparent; padding: 0; min-width: 0; width: 100%; height: 100%; outline: none !important; }
+.cell:hover { background: rgba(59, 130, 246, .08); }
+.cell:focus { background: rgba(59, 130, 246, .1); box-shadow: inset 0 0 0 2px var(--accent); opacity: 1; }
+.cell.edited { background: rgba(59, 130, 246, .06); }
+.paper-footer { position: absolute; bottom: 3.5%; left: 5.47619%; right: 5.47619%; display: flex; justify-content: space-between; font-size: .85cqw; color: #94a3b8; letter-spacing: .13em; }
+
+/* ---------- Messages and help ---------- */
+/* "writing-toast", not "toast": Bootstrap already styles .toast */
+.writing-toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px); max-width: 90%; padding: 12px 22px; border-radius: 8px; background: var(--ink); color: #fff; text-align: center; opacity: 0; pointer-events: none; transition: .2s; z-index: 10; }
+.writing-toast.visible { opacity: 1; transform: translate(-50%, 0); }
+.error-banner { position: fixed; bottom: 24px; left: 24px; right: 24px; padding: 14px; background: #fee2e2; border: 1px solid #dc2626; border-radius: 8px; color: #991b1b; z-index: 11; }
+dialog { width: 600px; max-width: calc(100% - 32px); max-height: calc(100% - 32px); padding: 28px; border: 0; border-radius: 12px; color: var(--text); box-shadow: 0 10px 25px rgba(0, 0, 0, .2); }
+dialog::backdrop { background: rgba(15, 23, 42, .55); }
+dialog h2 { font-size: 24px; font-weight: bold; color: var(--ink); margin-bottom: 16px; }
+dialog ol { padding-left: 20px; }
+dialog li { margin-bottom: 10px; }
+.dialog-close { position: absolute; top: 14px; right: 18px; border: 0; background: none; font-size: 28px; line-height: 1; color: var(--muted); }
+.help-footnote { font-size: 14px; color: var(--muted); }
+#print-root { display: none; }
+
+@media (max-width: 991px) {
+  .studio { grid-template-columns: minmax(0, 1fr); }
+  .settings { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 575px) {
+  main { padding: 20px 12px 32px; }
+  .control-section, .preview-panel { padding: 16px; }
+  .paper-workspace { padding: 10px; }
+}
+
+/* ---------- Print: one A4 sheet per worksheet page ---------- */
+/* Bootstrap 4 prints on A3 with a 992px minimum body width, so both are reset here. */
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body { min-width: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body > * { display: none !important; }
+  body > #print-root { display: block !important; }
+  .paper { width: 210mm !important; height: 297mm !important; aspect-ratio: auto; box-shadow: none !important; overflow: hidden; break-after: page; page-break-after: always; }
+  .paper:last-child { break-after: auto; page-break-after: auto; }
+  .paper-header { font-size: 2.31mm; }
+  .paper-title { font-size: 3.15mm; }
+  .paper-name { font-size: 1.72mm; }
+  .paper-footer { font-size: 1.79mm; }
+  .grid-lines.grid-lines { z-index: 0; }
+  .cell { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; white-space: pre; font-size: 12.6mm; background: none !important; box-shadow: none !important; }
+}

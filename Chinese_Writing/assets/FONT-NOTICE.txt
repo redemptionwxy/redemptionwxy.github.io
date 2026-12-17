@@ -1,0 +1,29 @@
+ChillKai Regular - metadata extracted from the supplied hanchanzhengkaiti.ttf
+The lossless WOFF conversion retains the embedded font metadata.
+
+Family:
+ChillKai
+
+Style:
+Regular
+
+License description:
+Gentium : Copyright (c) 2003-2022 SIL International
+
+Copyright:
+Copyright (c) 2018-2022 ChillType.
+
+Manufacturer:
+寒蝉字型
+
+Designer:
+ChillType
+
+License description:
+(c)2022 Ministry of Digital Affairs. You can use any of the following terms as needed. 1. Open Government Data License, version 1.0(https://data.gov.tw/en/license). 2. the SIL Open Font License, version 1.1. (https://scripts.sil.org/OFL)
+
+License URL:
+https://scripts.sil.org/OFL
+
+License description:
+(c)2022數位發展部。使用者可依需求擇一使用以下條款：1.「政府資料開放授權條款-第一版」(https://data.gov.tw/license) ；2. 「開源字型授權1.1版(OFL 1.1) 」(https://scripts.sil.org/OFL)
